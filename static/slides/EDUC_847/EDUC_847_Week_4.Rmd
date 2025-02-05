@@ -95,9 +95,9 @@ There aren't any individual data points that are really impacting our model
 # Let's start with a scatter plot 
 ```{r ScatterPlotWithResiduals, echo=FALSE}
 
-sci_mod_df <-augment(Mod2)
+sci_df <-augment(Mod2)
 
-sci_mod_df %>%
+sci_df %>%
   ggplot(aes(x = pre_sc, y = sci)) +
   geom_point() + 
   theme_minimal() + 
@@ -118,7 +118,7 @@ We can do a histogram of residuals
 .pull-left[
 ```{r ResidualHist, echo=FALSE }
 
-sci_mod_df %>%
+sci_df %>%
   ggplot(aes(y = .resid)) +
   geom_histogram() + 
   theme_minimal() + 
@@ -135,7 +135,7 @@ sci_mod_df %>%
 
 ```{r ResidualCheck3, eval=FALSE}
 
-sci_mod_df %>%
+sci_df %>%
   ggplot(aes(y = .resid)) +
   geom_histogram() + 
   theme_minimal() + 
@@ -156,7 +156,7 @@ Also doesn't hurt to check the pre_score itself
 .pull-left[
 ```{r pre_sc_Hist, echo=FALSE }
 
-sci_mod_df %>%
+sci_df %>%
   ggplot(aes(y = pre_sc)) +
   geom_histogram() + 
   theme_minimal() + 
@@ -169,7 +169,7 @@ sci_mod_df %>%
 .pull-right[
 ```{r pre_sc_HistR, eval=FALSE }
 
-sci_mod_df %>%
+sci_df %>%
   ggplot(aes(y = pre_sc)) +
   geom_histogram() + 
   theme_minimal() + 
@@ -194,7 +194,7 @@ The most common transformation is a log transformation
 
 ```{r LogTrans, echo= FALSE}
 
-sci_mod_df %>%
+sci_df %>%
   ggplot(aes(y =  log(pre_sc))) +
   geom_histogram() + 
   theme_minimal() + 
@@ -207,7 +207,7 @@ sci_mod_df %>%
 
 ```{r LogTransR, eval= FALSE}
 
-sci_mod_df %>%
+sci_df %>%
   ggplot(aes(y = log(pre_sc))) +
   geom_histogram() + 
   theme_minimal() + 
@@ -242,6 +242,7 @@ summary(Mod3)
 # Let's interpret this new model
 
 ```{r}
+log_sci_mod_df <- augment(Mod3)
 summary(Mod3)
 ```
 
