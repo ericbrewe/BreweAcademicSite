@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="" xml:lang="">
   <head>
-    <title>EDUC 847 Winter 24</title>
+    <title>EDUC 847 Winter 25</title>
     <meta charset="utf-8" />
     <meta name="author" content="Eric Brewe   Professor of Physics at Drexel University  " />
     <script src="EDUC_847_Week_4_files/header-attrs/header-attrs.js"></script>
@@ -14,7 +14,7 @@
 class: center, middle, inverse, title-slide
 
 .title[
-# EDUC 847 Winter 24
+# EDUC 847 Winter 25
 ]
 .subtitle[
 ## Week 4 - Data for Linear Modeling
@@ -23,8 +23,21 @@ class: center, middle, inverse, title-slide
 ### Eric Brewe <br> Professor of Physics at Drexel University <br>
 ]
 .date[
-### 5 February 2024, last update: 2024-02-26
+### 29 January 2025, last update: 2025-02-05
 ]
+
+---
+
+# Let's set the stage
+
+* Last week we talked about the assumptions that go into linear modeling. 
+* We didn't talk about what happens when these assumptions are violated. 
+
+This week we'll discuss
+* Data transformations
+* Missing data
+
+Both of these are real issues that arise all the time in doing regression analyses. 
 
 ---
 
@@ -33,10 +46,9 @@ class: center, middle, inverse, title-slide
 
 
 
-
 class: center, middle
 
-# Let's start wit
+# Let's start where we ended last week
 
 Start by getting the data into R
 
@@ -44,7 +56,7 @@ Start by getting the data into R
 
 
 
-```r
+``` r
 #This loads the csv and saves it as a dataframe titled week_1_data
 
 sci_df &lt;- read_csv(here("data",
@@ -57,10 +69,10 @@ sci_df &lt;- read_csv(here("data",
 
 ### We want to predict a science score from a math score. 
 
-```r
-*sci_mod &lt;- lm(sci ~ math_sc, data = sci_df)
+``` r
+*Mod1 &lt;- lm(sci ~ math_sc, data = sci_df)
 
-summary(sci_mod)
+summary(Mod1)
 ```
 
 ```
@@ -92,8 +104,9 @@ Note - we have a new dataset!
 
 ## What about pre score?
 
-```r
+``` r
 Mod2 &lt;- lm(sci ~ pre_sc, data = sci_df)
+
 summary(Mod2)
 ```
 
@@ -141,7 +154,7 @@ There aren't any individual data points that are really impacting our model
 # Let's start with a scatter plot 
 ![](EDUC_847_Week_4_files/figure-html/ScatterPlotWithResiduals-1.png)&lt;!-- --&gt;
 
-That doesn't look good, doesn't look normal
+That doesn't look good, doesn't look like the residuals are normally distributed
 ---
 # Let's check the normality
 
@@ -157,8 +170,8 @@ We can do a histogram of residuals
 
 
 
-```r
-sci_mod_df %&gt;%
+``` r
+Mod2_df %&gt;%
   ggplot(aes(y = .resid)) +
   geom_histogram() + 
   theme_minimal() + 
@@ -181,8 +194,8 @@ Also doesn't hurt to check the pre_score itself
 
 .pull-right[
 
-```r
-sci_mod_df %&gt;%
+``` r
+Mod2_df %&gt;%
   ggplot(aes(y = pre_sc)) +
   geom_histogram() + 
   theme_minimal() + 
@@ -210,8 +223,8 @@ The most common transformation is a log transformation
 .pull-right[
 
 
-```r
-sci_mod_df %&gt;%
+``` r
+sci_df %&gt;%
   ggplot(aes(y = log(pre_sc))) +
   geom_histogram() + 
   theme_minimal() + 
@@ -222,7 +235,7 @@ sci_mod_df %&gt;%
 # Let's use the log transform in a model
 
 
-```r
+``` r
 Mod3 &lt;- lm(sci ~ log(pre_sc), data = sci_df)
 
 summary(Mod3)
@@ -260,7 +273,7 @@ summary(Mod3)
 # Let's interpret this new model
 
 
-```r
+``` r
 summary(Mod3)
 ```
 
@@ -287,6 +300,8 @@ summary(Mod3)
 ```
 
 
+
+
 ---
 # Let's check the normality
 
@@ -302,8 +317,8 @@ We can do a histogram of residuals for transformed data
 
 
 
-```r
-log_sci_mod_df %&gt;%
+``` r
+log_Mod3_df %&gt;%
   ggplot(aes(y = .resid)) +
   geom_histogram() + 
   theme_minimal() + 
@@ -312,15 +327,25 @@ log_sci_mod_df %&gt;%
 ]
 
 
+---
+# Let's evaluate this new model
+
+Is this model with the transformed data better?
+
+*  The `\(R^2\)` is lower in the new model
+*  The residuals aren't normally distributed.
+
+So maybe this data transformation was not the right way to go. There are other approaches to data transformation. 
+
 
 ---
-# Let's consider some other transforms
+# Let's consider another transform
 
 ## Another common transformation is to use Z-scores
-This makes it easy to compare coefficients
+This makes it easy to compare coefficients across models and between different variables. 
 
 
-```r
+``` r
 Mod4 &lt;- lm(scale(sci) ~ scale(math_sc), data = sci_df)
 
 summary(Mod4)
@@ -348,11 +373,16 @@ summary(Mod4)
 ## F-statistic: 41.53 on 1 and 424 DF,  p-value: 3.154e-10
 ```
 Hey, notice that the t-value and the p value both stay the same as the first model!
+
 ---
-# Let's deal with these missing data!
+# Let's move on to missing data. 
 
 
-```r
+---
+# Let's inspect our data
+
+
+``` r
 summary(sci_df)
 ```
 
@@ -376,7 +406,7 @@ summary(sci_df)
 ```
 
 
-Any thoughts?
+What do you notice?
 
 ---
 # Let's deal with these missing data!
@@ -389,7 +419,7 @@ Any thoughts?
 - Multiple Imputation
 
 ---
-# Let's look at the basics of Multiple Imputation
+# Let's look at Multiple Imputation
  
  - Impute missing data (do this several/a bunch of times)
  - Analyze all the new data sets
@@ -403,7 +433,7 @@ Sounds difficult, no?
 ## First, it works best with data that are MCAR or MAR
 
 
-```r
+``` r
 md.pattern(sci_df)
 ```
 
@@ -426,7 +456,7 @@ First, we will set up a dataset with 5 iterations of the imputed data.
 
 
 
-```r
+``` r
 sci_df_imp &lt;- mice(sci_df, maxit = 5, m = 5, seed = 327)
 ```
 
@@ -465,7 +495,7 @@ sci_df_imp &lt;- mice(sci_df, maxit = 5, m = 5, seed = 327)
 
 We should look at how the new data are distributed using a stripplot. 
 
-```r
+``` r
 stripplot(sci_df_imp, math_sc, xlab = "imputation number")
 ```
 
@@ -476,7 +506,7 @@ stripplot(sci_df_imp, math_sc, xlab = "imputation number")
 # Let's use this in a linear model
 
 
-```r
+``` r
 sci_mod_imp &lt;- with(sci_df_imp, lm(sci~ math_sc))
 
 summary(pool(sci_mod_imp))

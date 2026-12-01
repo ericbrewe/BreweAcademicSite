@@ -24,9 +24,9 @@ The main idea is to have some time learning about different aspects of regressio
 | Intro to R and Plotting        | 8 January  |
 | Bivariate Linear Regression    | 15 January |
 | Assumption Checking            | 22 January |
-| Multiple Regression            | 29 January |
-| Model Selection and Evaluation | 5 Februry  |
-| Written Assignment #1 Reviews  | 12 Februry |
+| Data for Linear Modeling       | 29 January |
+| Multiple Regression            | 5 Februry  |
+| Data for your research         | 12 Februry |
 | Logistic Regression            | 19 Februry |
 | Bayesian Regression            | 26 Februry |
 | Machine Learning               | 5 March    |
@@ -48,7 +48,7 @@ There are lots of things that I hope you would learn: to use R tools to look at 
 
 **Week Two**
 
-[Week 2 Slides](https://ericbrewe.com/courses/educ_847/educ_week_2/)
+[Week 2 Slides](https://ericbrewe.com/slides/educ_847/educ_week_2#1)
 
 -   Bivariate Regression
 -   Residuals
@@ -58,7 +58,7 @@ There are lots of things that I hope you would learn: to use R tools to look at 
 
 **Week Three**
 
-[Week 3 Slides](https://ericbrewe.com/courses/educ_847/educ_week_3/)
+[Week 3 Slides](https://ericbrewe.com/slides/educ_847/educ_week_3#1)
 
 -   Model Assumption Checking
     -   Normality of residuals, Linearity, homogeneity of variance, no bad outliers
@@ -68,7 +68,7 @@ There are lots of things that I hope you would learn: to use R tools to look at 
 
 **Week Four**
 
-[Week 4 Slides](https://ericbrewe.com/courses/educ_847/educ_week_4/)
+[Week 4 Slides](https://ericbrewe.com/slides/educ_847/educ_week_4#1)
 
 -   transform data when it is not normally distributed
     -   Log-Transform
@@ -80,7 +80,7 @@ There are lots of things that I hope you would learn: to use R tools to look at 
 
 **Week Five**
 
-[Week 5 Slides](https://ericbrewe.com/courses/educ_847/educ_week_5/)
+[Week 5 Slides](https://ericbrewe.com/slides/educ_847/educ_week_5#1)
 
 -   run a multiple regression
 -   interpret a multiple regression
@@ -89,9 +89,14 @@ There are lots of things that I hope you would learn: to use R tools to look at 
 -   visualize regression coefficients
 -   handle interaction terms
 
+**Data Week**
+
+No slides this week
+
+
 **Week Six**
 
-[Week 6 Slides](https://ericbrewe.com/courses/educ_847/educ_week_6/)
+[Week 6 Slides](https://ericbrewe.com/slides/EDUC_847/EDUC_847_Week_6#1)
 
 -   create a logistic regression model
 -   interpret logistic regression coefficients
@@ -99,7 +104,7 @@ There are lots of things that I hope you would learn: to use R tools to look at 
 
 **Week Seven**
 
-[Week 7 Slides](https://ericbrewe.com/courses/educ_847/educ_week_7/)
+[Week 7 Slides](https://ericbrewe.com/slides/educ_847/educ_week_7#1)
 
 -   create a logistic regression model using machine learning
 -   create a train test split.
@@ -107,7 +112,7 @@ There are lots of things that I hope you would learn: to use R tools to look at 
 
 **Week Eight**
 
-[Week 8 Slides](https://ericbrewe.com/courses/educ_847/educ_week_8/)
+[Week 8 Slides](https://ericbrewe.com/slides/educ_847/educ_week_8#1)
 
 -   calculate Bayes factors
 -   use Bayesian regression to compare models
