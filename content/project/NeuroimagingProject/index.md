@@ -4,7 +4,7 @@ external_link: https://sites.google.com/thecastlecenter.org/drexel-per-network-p
 image:
   caption: 
   focal_point: Smart
-summary: This project explores changes to neurobiology after taking physics classes (Exploring the Neural Mechanisms of Physics Learning), in collaboration with  with the Neuroinformatics and Brain Connectivity Lab at Florida International University. 
+summary: "Exploring how the brain changes as students learn physics, with the Neuroinformatics and Brain Connectivity Lab at FIU."
 tags:
 - Neuroimaging
 title: Neuroimaging
