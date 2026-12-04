@@ -24,6 +24,7 @@ theme = "hugo-academic"
 
 # Get last modified date for content from Git?
 enableGitInfo = true
+buildFuture = true  # Show upcoming talks before their date.
 
 # Default language to use (if you setup multilingual support)
 defaultContentLanguage = "en"
