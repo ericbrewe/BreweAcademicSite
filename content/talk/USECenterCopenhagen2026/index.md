@@ -18,6 +18,6 @@ tags: []
 title: "Characterizing Active Learning in Physics: What do people do behind closed doors?"
 url_code: ""
 url_pdf: ""
-url_slides: ""
+url_slides: "https://docs.google.com/presentation/d/1qdPgrcqC8ds6MgeuH2V6XK-JvhirOpNs/edit?usp=sharing&ouid=107957678580485100480&rtpof=true&sd=true"
 url_video: ""
 ---
